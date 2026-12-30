@@ -16,4 +16,4 @@ When `c(t) = 0` and `cell(t, 1) = 0`, the site-`1` update simplifies to `cell(t+
 - **Value (leftward):** `c(t+1)` is `cell(t, -1)` (while `cell(t, 1) = 0`) and `¬ cell(t, -1)` (once `cell(t, 1) = 1`).
 - **Duration (rightward):** sustaining `cell(t, 1) = 0` for $k$ steps forces `cell(t, 2) = 0` for $k$ steps, which in turn defers to columns `3, 4, ...`.
 
-**The open test:** Write out the rightward chain explicitly for a `0`-run at time `a` and check whether the column index outruns the time (hitting the light-cone edge `cell(t, i) = 0` for `t < i`, which reproduces the `log` bound) or closes back onto a column already in the chain.
+**Test result (closed):** Chasing the rightward chain for `k` steps forces a spatial `0`-triangle `cell(a, 1) = ... = cell(a, k) = 0` at time `a`; the column index advances at speed `1` and never returns to an earlier column. Run durations are cone quantities, so Problem 2 needs a row-level mechanism that does not route through run lengths at all.
