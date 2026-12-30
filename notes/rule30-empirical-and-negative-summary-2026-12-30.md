@@ -1,0 +1,46 @@
+# Rule 30: Empirical & Negative Findings Summary (30 December 2026)
+
+> [!NOTE]
+> **Scope & Verification:** All empirical checks below are finite C/Python computations on explicit prefixes and words; they are **not** Lean kernel-checked proofs, and they leave all three Rule 30 prize problems open. The kernel-checked Lean contributions from this session are in [PR #923](https://github.com/WolframInstitute/Rule30PrizeKit/pull/923) (`Rule30AutomaticBridge` and `Rule30CenterPrefixPass`).
+
+---
+
+## 1. 2-Kernel Subsequence Count (Center Column)
+- **Setup:** Prefix length $N = 131{,}072$ ($2^{17}$), fixed subsequence hash length $M = 32$ bits, $0 \le k \le 12$, $0 \le r < 2^k$.
+- **Result:** Every $(k, r)$ is distinct: `distinct_at_k = 2^k` at every level, `cumulative_0..12 = 8191` ($2^{13} - 1$, zero collisions).
+- **Control (Thue-Morse):** Identical 32-bit hasher on Thue-Morse gives `distinct_at_k = 2` and `cumulative = 2` for all $k \in \{1, \dots, 12\}$.
+- **Takeaway:** Consistent with non-automaticity of `center`, but no finite prefix can prove an infinite 2-kernel.
+
+---
+
+## 2. Linear Complexity over $\mathbb{F}_2$ (Berlekamp-Massey)
+- **Setup:** Doubling prefixes $N = 64, 128, \dots, 65{,}536$ of Rule 30's center column.
+- **Result:** $L(N) / N = 0.5000$ at every doubling ($L(65{,}536) = 32{,}771$, $L(1{,}024) = 513$—explaining `R30-20261125-742d30`'s `511` as a finite-prefix ceiling).
+- **Control (Thue-Morse):** Identical Berlekamp-Massey probe on Thue-Morse also gives $L(N) = N/2$ ($0.5000$) at every doubling.
+- **Takeaway:** Linear complexity over $\mathbb{F}_2$ cannot separate 2-automatic sequences from random sequences.
+
+---
+
+## 3. Nested Splicing Closure (`R30-20261218-b6659a`)
+- **Setup:** Fixed-point computation of the largest splicing-closed subset of distinct padded rows `Y` in `SlotFamily` (`192` at $T=5$, `768` at $T=6$, `3,072` at $T=7$).
+- **Result:** `|largest_closed_subset| = 0` at $T = 5, 6, 7$, both for all $a \ge 0$ and restricted to $a \ge 1$.
+- **Failure modes:** `a = 0, c = false` forces gap $0$ ($D \ge 1$ violated); `flipHead` can flip `(Finv Y)_0` to `false` even when the trace is valid.
+- **Takeaway:** The $2^{0.751T} \approx 1.68^T$ nested-splicing route is dead; $\kappa(T)$'s empirical $\sim 1.69^T$ growth needs another mechanism.
+
+---
+
+## 4. `c = 1` Leftward Forcing & `Rule30DrivenLeft`
+- **Identity:** $\text{cell}(t, -1) = c(t+1) \oplus (c(t) \lor \text{cell}(t, 1))$ pins $\text{cell}(t, -1) = \neg c(t+1)$ when $c(t) = 1$, but leaves $c(t) = 0$ free.
+- **Induction:** Pinning column $-k$ requires $k$ consecutive `1`s in `c`. If `c` is eventually periodic with bounded runs of `1`s (max $R$), forcing stalls at $-R$; if eventually all-`1`s, left columns alternate `0, 1, 0, 1, ...` and contradict `no_left_periodic`.
+- **Kit check:** `Rule30DrivenLeft.no_periodic_column_of_bounded` already proves an eventually periodic `c` is consistent with every negative column being aperiodic.
+
+---
+
+## 5. Left-Half Depth-$D$ Spatial Slices (`L_spatial_slice_eq_iff_col_neg1_window_eq`)
+- **Setup:** Distinct spatial slices `cell(t, -1 .. -D)` over $T = 8{,}192$ steps for $D = 13 \dots 22$.
+- **Result:** Matches the random-occupancy expectation $2^D(1 - e^{-T / 2^D})$ at every depth:
+  - $D = 13$: `5,226` observed vs. `5,178` expected
+  - $D = 14$: `6,497` observed vs. `6,447` expected
+  - $D = 16$: `7,674` observed vs. `7,701` expected
+  - $D = 22$: `8,184` observed vs. `8,183.9` expected
+- **Takeaway:** The left half at depth $D \le 22$ is statistically indistinguishable from random occupancy, so fixed-$D$ slice distinctness cannot prove aperiodicity of column `-1`.
