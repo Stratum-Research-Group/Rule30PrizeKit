@@ -66,3 +66,13 @@
 ## 8. Implication Lattice & `Q01` Finite Reduction
 - **Anti-Toeplitz:** Proved for $P = 1$ only because one residue class is the whole sequence `c` (`center_not_eventually_period_one`); $P = 2$ is open and strictly stronger than period `2`.
 - **`Q01` (`Rule30ZeroBoundaryWidth52.lean`):** The period-`2` finite reduction terminates in a finite chunk enumeration (`W ≤ 56` kernel-checked in `1,024` chunks / `~345 s`; `W ≤ 52` shipped in `256` chunks).
+
+---
+
+## 9. `Q01_iff_integer` Pair-Potential Check & Open PRs
+- **`Q01_iff_integer` (`G = F ∘ F`):** Hitting times below `300,000` are geometric($1/2$) (max `19` at `Y = 272,125`), while bit-length grows at `1,999` of `2,000` steps. Across `25,000` odd `Y` with $\ge 3$ odd steps, no simple pair statistic is non-increasing (popcount `5%`, `11`-pairs `8%`, `1`-runs `16%`, bit length `0%`).
+- **Cryptanalysis bridge:** `coef_center_singleton` in `AlgebraicDegree.lean` is the two-term Möbius sum `Φ_t(0) + Φ_t(e_0)` (evaluating `Φ_t` at the seed); a fast evaluation would refute Problem 3 rather than support it.
+- **Open PRs:**
+  - `WolframInstitute/Rule30PrizeKit`: `#923` (`Rule30AutomaticBridge` + `Rule30CenterPrefixPass`), `#925` (`Odometer.lean` note), `#926` (`coef_center_singleton` docstring).
+  - `leanprover-community/mathlib4`: `#48028` (`Holor` mode-wise linear maps, `cprank_embedAt`, `cprank_swapFirstTwo`, `cprank_dropOne`).
+  - `google-deepmind/formal-conjectures`: `#13189` (draft, 4 `TensorRank.lean` structural lemmas) and `#13191` (ready, `isGenericRank_matrix` ported from `raidwaleed/formal-conjectures-proofs`).
